@@ -1,0 +1,172 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --primary-blue: #4F46E5;
+    --text-dark: #1e293b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* 1. Animated Multi-Color Background */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-dark);
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Header Style */
+h2 {
+    font-size: 2.8rem;
+    color: white;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* 3. Glassmorphism Form & Table Container */
+.form-container, table {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 900px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+input {
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    transition: 0.3s;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary-blue);
+    transform: scale(1.02);
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+    transform: translateY(-3px);
+}
+
+/* 4. Table Design */
+table {
+    border-collapse: collapse;
+    overflow: hidden;
+    padding: 0;
+}
+
+th {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary-blue);
+    padding: 20px;
+    text-align: left;
+}
+
+td {
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.btn-delete {
+    color: #ff4757;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: #ffeaea;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background: #ff4757;
+    color: white;
+}
+
+/* 5. Unique Footer Animation (Glow & Pulse) */
+footer {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: footerGlow 3s infinite alternate;
+}
+
+@keyframes footerGlow {
+    from { box-shadow: 0 0 10px rgba(255,255,255,0.2); }
+    to { box-shadow: 0 0 25px rgba(255,255,255,0.6); }
+}
+
+.footer-name {
+    display: inline-block;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: textRainbow 5s linear infinite;
+}
+
+@keyframes textRainbow {
+    0% { color: #fff; }
+    25% { color: #fdf; }
+    50% { color: #dff; }
+    75% { color: #ffd; }
+    100% { color: #fff; }
+}
+
+hr {
+    display: none; /* Layout clean-ah irukka HR remove panniruken */
+}

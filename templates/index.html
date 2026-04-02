@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Uber Admin - CRUD</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <h2>🚘Uber Customer Management</h2>
+
+    <div class="form-container">
+        <form action="/insert" method="POST">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="mobile" placeholder="Mobile" required>
+            <input type="number" name="amount" placeholder="Fare Amount" required>
+            <input type="text" name="location" placeholder="Location" required>
+            <button type="submit" class="btn-primary">Add Customer</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Amount</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+        {% for row in customers %}
+        <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.mobile }}</td>
+            <td>{{ row.amount }}</td>
+            <td>{{ row.location }}</td>
+            <td>
+                <a href="/delete/{{ row.name }}" class="btn-delete" onclick="return confirm('Delete this record?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <footer>
+        <p>Uber Fleet System &copy; 2026 | Developed with ❤️ by <span class="footer-name">Archana</span></p>
+    </footer>
+</body>
+</html>
